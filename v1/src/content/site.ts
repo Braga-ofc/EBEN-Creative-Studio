@@ -41,6 +41,7 @@ export const contact = {
     closes: "18:00",
   },
   responseTime: "Resposta em até 2 horas, de segunda a sábado, das 8h às 18h.",
+  area: "Presencial no DF e entorno. Online, para qualquer lugar.",
 } as const;
 
 export type InstagramProfile = {

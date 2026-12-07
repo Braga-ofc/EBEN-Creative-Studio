@@ -32,6 +32,7 @@ export function SiteFooter() {
         <div className="md:col-span-3 lg:col-span-3 lg:col-start-7">
           <h2 className="type-tag text-gold">{footerLabels.contact}</h2>
           <p className="mt-4 type-small text-ash">{contact.hours.label}</p>
+          <p className="type-small text-ash">{contact.area}</p>
           <a
             href={consultationLink}
             target="_blank"

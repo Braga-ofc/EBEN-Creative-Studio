@@ -223,6 +223,8 @@ E se eu não gostar do que for feito? Nada vai ao ar sem a sua aprovação. A EB
 
 Vocês fazem tudo, ou eu preciso mandar material? As gravações são sempre agendadas com antecedência e, ao final da captação, todo o material previsto no serviço contratado é entregue a você. Planejamento, roteiros e orientações de produção são definidos conforme cada projeto.
 
+Onde vocês atendem? A EBEN atende presencialmente em todo o Distrito Federal e no entorno. Online, atende marcas de qualquer lugar.
+
 Em quanto tempo vocês respondem? Em até 2 horas, de segunda a sábado, das 8h às 18h.
 
 Em quanto tempo vejo os primeiros resultados? A primeira entrega acontece entre 3 dias e 1 semana após o fechamento. Já os resultados de presença digital se constroem com consistência, e na consultoria a gente alinha o que esperar do seu caso, sem prometer o que não dá pra garantir.
@@ -245,7 +247,7 @@ PS: A sua marca já tem valor. A EBEN existe para fazer o público enxergar isso
 
 Slogan: Não capturamos momentos. Eternizamos histórias.
 
-Atendimento: De segunda a sábado, das 8h às 18h. WhatsApp +55 61 99454-1957. Instagram @eben.creative_ e Instagram @geoo.silvaz.
+Atendimento: De segunda a sábado, das 8h às 18h. Presencial no DF e entorno. Online, para qualquer lugar. WhatsApp +55 61 99454-1957. Instagram @eben.creative_ e Instagram @geoo.silvaz.
 
 Na página: Portfólio, Serviços, Processo, Quem sou eu e Dúvidas.
 

@@ -259,6 +259,10 @@ export const faq = {
         "As gravações são sempre agendadas com antecedência e, ao final da captação, todo o material previsto no serviço contratado é entregue a você. Planejamento, roteiros e orientações de produção são definidos conforme cada projeto.",
     },
     {
+      question: "Onde vocês atendem?",
+      answer: "A EBEN atende presencialmente em todo o Distrito Federal e no entorno. Online, atende marcas de qualquer lugar.",
+    },
+    {
       question: "Em quanto tempo vocês respondem?",
       answer: "Em até 2 horas, de segunda a sábado, das 8h às 18h.",
     },
