@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ConsentPreferencesButton } from "@/components/analytics/ConsentPreferencesButton";
 import { Lockup } from "@/components/brand/Lockup";
+import { DeveloperCredit } from "@/components/layout/DeveloperCredit";
 import { dataController, privacyPolicy } from "@/content/privacy";
 import { brand } from "@/content/site";
 import { absoluteUrl, hasTracking, siteUrl } from "@/lib/env";
@@ -101,9 +102,12 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <footer className="border-t border-ivory/10 bg-charcoal">
-        <div className="shell py-8">
-          <p className="type-small text-ash">© 2026 {brand.name}</p>
+      <footer className="overflow-x-clip border-t border-ivory/10 bg-charcoal">
+        <div className="shell flex flex-col items-center gap-6 py-8 text-center md:flex-row md:justify-between md:text-left">
+          <p className="type-small text-ash">
+            © 2026 {brand.name} · CNPJ {brand.cnpj}
+          </p>
+          <DeveloperCredit />
         </div>
       </footer>
     </>

@@ -1,13 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ConsentPreferencesButton } from "@/components/analytics/ConsentPreferencesButton";
 import { Lockup } from "@/components/brand/Lockup";
-import { InView } from "@/components/ui/InView";
+import { DeveloperCredit } from "@/components/layout/DeveloperCredit";
 import { legalLinks } from "@/content/privacy";
 import {
   brand,
   contact,
-  developerCredit,
   footerLabels,
   agencyInstagram,
   navigation,
@@ -15,7 +13,7 @@ import {
 } from "@/content/site";
 import { trackLink } from "@/lib/analytics";
 import { hasTracking, siteUrl } from "@/lib/env";
-import { consultationLink, whatsappLink } from "@/lib/whatsapp";
+import { consultationLink } from "@/lib/whatsapp";
 
 const legalLinkClass = "type-small text-ash underline decoration-gold/60 transition-colors hover:text-ivory";
 
@@ -94,31 +92,7 @@ export function SiteFooter() {
               />
             ) : null}
           </div>
-          {/* A placa liga quando aparece na tela (InView): globals.css, bloco "Crédito do desenvolvedor". */}
-          <InView className="credit-stage" threshold={0.6}>
-            <div className="credit-shutter">
-              <a
-                href={whatsappLink(developerCredit.whatsappNumber, developerCredit.message)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="credit"
-              >
-                <span className="credit__beam" aria-hidden="true" />
-                <span className="credit__glow" aria-hidden="true" />
-                <span className="credit__scan" aria-hidden="true" />
-                <span className="credit__label">{developerCredit.label}</span>
-                <Image
-                  src={developerCredit.logo.src}
-                  alt={developerCredit.name}
-                  width={developerCredit.logo.width}
-                  height={developerCredit.logo.height}
-                  className="credit__logo"
-                />
-                <span className="credit__phone">{developerCredit.phoneDisplay}</span>
-                <span className="sr-only"> (WhatsApp, abre em uma nova aba)</span>
-              </a>
-            </div>
-          </InView>
+          <DeveloperCredit />
         </div>
       </div>
     </footer>

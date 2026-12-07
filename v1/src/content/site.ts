@@ -19,7 +19,7 @@ export const seo = {
   description:
     "Agência criativa e audiovisual: gestão de redes sociais, vídeos e bastidores em tempo real, com estratégia. Agende uma consultoria gratuita pelo WhatsApp.",
   /** Data da última mudança de conteúdo, usada no sitemap. Atualize quando o texto mudar. */
-  contentUpdatedAt: "2026-10-15",
+  contentUpdatedAt: "2026-12-07",
   /** Data da última mudança da Política de Privacidade (a mesma escrita no topo dela). */
   privacyUpdatedAt: "2026-11-03",
   /** Data da última mudança dos Termos de Uso. */
@@ -80,8 +80,14 @@ export const developerCredit = {
   name: "BRAGA SYSTEMS",
   phoneDisplay: "61 99575-2594",
   whatsappNumber: "5561995752594",
-  /** Mensagem que abre preenchida no WhatsApp técnico. */
-  message: "Olá!! Vim pelo site da EBEN Creative, queria saber mais sobre o seu trabalho.",
+  /** Mensagem que abre preenchida no WhatsApp técnico (padrão do cartão oficial: só o nome do cliente muda). */
+  message: "Olá! Vim pelo site de EBEN Creative Studio e quero saber mais sobre o trabalho de vocês.",
+  instagram: { handle: "@braga.systems", url: "https://www.instagram.com/braga.systems/" },
+  /** O utm_source é o nome curto do cliente, em minúsculas e com hífen. */
+  site: {
+    display: "bragasystemsofc.com.br",
+    url: "https://bragasystemsofc.com.br/?utm_source=eben-creative-studio&utm_medium=credito-rodape",
+  },
   /**
    * Logo horizontal oficial da BRAGA SYSTEMS, versão para fundo escuro, copiado
    * de github.com/Braga-ofc/BRAGASYSTEMS (logo/svg/logo-horizontal-escuro.svg).
