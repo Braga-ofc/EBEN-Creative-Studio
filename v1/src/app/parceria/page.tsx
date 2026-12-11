@@ -61,6 +61,7 @@ const etiqueta = svgE("pc-mt--etiqueta", '<g class="pc-mt-balanco"><path d="M24 
 const ampulheta = svgE("pc-mt--ampulheta", '<g class="pc-mt-gira"><path d="M12 5h24M12 43h24"/><path d="M15 5c0 10 9 12 9 19s-9 9-9 19M33 5c0 10-9 12-9 19s9 9 9 19"/><path class="pc-mt-topo" d="M19 9h10l-5 11Z"/><path class="pc-mt-fio" d="M24 22v12"/><path class="pc-mt-base" d="M18 41h12l-6-10Z"/></g>');
 
 // WhatsApp da EBEN (o site é dela): a mensagem diz de onde a pessoa veio, e o utm marca a origem.
+const zapBraga = `${whatsappLink(p.bragaWhatsapp.numero, p.bragaWhatsapp.mensagem)}&utm_source=parceria&utm_medium=pagina&utm_campaign=braga`;
 const zapEben = `${whatsappLink(contact.whatsapp.number, p.ebenWhatsapp.mensagem)}&utm_source=parceria&utm_medium=pagina&utm_campaign=eben`;
 
 // Cada palavra do título entra sozinha (máscara que sobe); o texto continua sendo o aprovado
@@ -109,16 +110,16 @@ const Check = () => (
   </svg>
 );
 
-function ZapButton({ className, label, extra }: { className: string; label: string; extra?: string }) {
+function ZapButton({ className, label, extra, agencia = "eben" }: { className: string; label: string; extra?: string; agencia?: "eben" | "braga" }) {
   return (
     <a
       className={`pc-botao pc-iman ${className}`}
-      href={zapEben}
+      href={agencia === "braga" ? zapBraga : zapEben}
       target="_blank"
       rel="noopener noreferrer"
       data-iman
       data-origem="parceria"
-      data-agencia="eben"
+      data-agencia={agencia}
       {...trackLink("whatsapp_click", "parceria")}
     >
       <Zap />
@@ -517,6 +518,7 @@ export default function ParceriaPage() {
             <p className="pc-lead pc-rev">{p.final.texto}</p>
             <div className="pc-botoes pc-rev">
               <ZapButton className="pc-botao--eben" label={p.final.botoes.eben} />
+              <ZapButton className="pc-botao--braga" label={p.final.botoes.braga} agencia="braga" />
             </div>
             <p className="pc-micro pc-rev">{p.hero.micro}</p>
             <p className="pc-ps pc-rev">

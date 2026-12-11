@@ -20,6 +20,11 @@ export const parceria = {
     numero: "5561994541957",
     mensagem: "Oii, EBEN! Vim pela página da parceria com a BRAGA SYSTEMS e quero entender como funciona.",
   },
+  /** WhatsApp da BRAGA SYSTEMS (número oficial dela; a mensagem é proposta). */
+  bragaWhatsapp: {
+    numero: "5561995752594",
+    mensagem: "Olá, BRAGA SYSTEMS! Vim pela página da parceria com a EBEN e quero entender como funciona.",
+  },
   /** O outro site: abre em nova aba. */
   outraAgencia: { texto: "Conheça a BRAGA SYSTEMS", href: "https://bragasystemsofc.com.br/?utm_source=eben-creative-studio&utm_medium=parceria" },
   hero: {
