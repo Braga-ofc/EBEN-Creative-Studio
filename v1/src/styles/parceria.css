@@ -480,13 +480,13 @@ html[data-pc-pausa] .pc-abertura, html[data-pc-pausa] .pc-abertura * { animation
 .pc-abertura__fio { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .pc-abertura__fio--e { stroke: #c6a36a; }
 .pc-abertura__fio--b { stroke: #35d5e8; }
-.pc-abertura__nome { position: absolute; inset: auto 0 22%; margin: 0; text-align: center; font: 600 clamp(1.25rem, 1rem + 1.5vw, 2rem)/1.2 "Fraunces", Georgia, serif; letter-spacing: 0.02em; opacity: 0; }
+.pc-abertura__nome { position: absolute; inset: auto 0 22%; margin: 0; text-align: center; font: 600 clamp(1.25rem, 1rem + 1.5vw, 2rem)/1.2 var(--font-fraunces), Georgia, serif; letter-spacing: 0.02em; opacity: 0; }
 .pc-abertura__pular { position: absolute; right: 20px; bottom: 20px; min-height: 44px; padding: 0 18px; border: 1px solid rgb(247 234 215 / 0.4); border-radius: 999px; background: transparent; color: #f7ead7; font: 500 0.875rem/1 "Manrope", system-ui, sans-serif; cursor: pointer; }
 .pc-abertura__pular:hover { border-color: #f7ead7; }
 .pc-abertura__pular:focus-visible { outline: 3px solid #c6a36a; outline-offset: 3px; }
 .pc-abertura:not([hidden]) .pc-abertura__fio { animation: pc-fio-abre 1600ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 .pc-abertura:not([hidden]) .pc-abertura__fio--b { animation-delay: 120ms; }
-.pc-abertura:not([hidden]) .pc-abertura__nome { animation: pc-nome-abre 900ms ease 1500ms forwards; }
+.pc-abertura:not([hidden]) .pc-abertura__nome { animation: pc-nome-abre 600ms ease 0ms forwards; /* sem espera: o nome é o maior texto da primeira pintura (LCP) */ }
 @keyframes pc-fio-abre { to { stroke-dashoffset: 0; } }
 @keyframes pc-nome-abre { to { opacity: 1; } }
 /* Pausado: o marca-texto do site aparece já marcado */
@@ -787,8 +787,14 @@ html[data-pc-visto] .pc-abertura { display: none; }
 .pc-abertura { animation: pc-ab-some 0.01s linear 5.5s forwards; }
 @keyframes pc-ab-some { to { visibility: hidden; opacity: 0; } }
 
-/* Desempenho no celular (meta: PageSpeed 90+): as manchas, as ondas e a faixa que andam sem parar ficam paradas (continuam desenhadas). Vale também no modo leve. */
-@media (max-width: 899px) {
-  .pc-liq i, .pc-onda svg, .pc-faixa__trilho { animation: none; }
-}
-html[data-leve] .pc-liq i, html[data-leve] .pc-onda svg, html[data-leve] .pc-faixa__trilho { animation: none; }
+/* Orçamento de desempenho (padrão BRAGA; lib/parceria/orcamento.ts marca o <html> e as seções):
+   - seção fora da tela (data-fora): todas as animações dela ficam em pausa;
+   - durante a rolagem (data-rolando): as camadas grandes que andam sem parar (manchas, ondas, faixa) param;
+   - modo leve (data-leve, por economia de dados, pouca memória ou quadros lentos): os laços acabam depois de uma volta,
+     as manchas e o brilho do mouse somem; "fraco" ainda tira o vidro (acima). */
+.pc-secao[data-fora] *, .pc-secao[data-fora] *::before, .pc-secao[data-fora] *::after,
+.pc-passo[data-fora] *, .pc-passo[data-fora] *::before, .pc-passo[data-fora] *::after,
+.pc-faixa[data-fora] * { animation-play-state: paused !important; }
+html[data-rolando] .pc-liq i, html[data-rolando] .pc-onda svg, html[data-rolando] .pc-faixa__trilho { animation-play-state: paused; }
+html[data-leve] .pc *, html[data-leve] .pc *::before, html[data-leve] .pc *::after { animation-iteration-count: 1 !important; }
+html[data-leve] .pc-liq, html[data-leve] .pc-luz { display: none; }

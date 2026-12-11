@@ -137,7 +137,7 @@ export default function ParceriaPage() {
       {/* Antes da primeira pintura: lembra a escolha de pausar e marca o modo leve em celular fraco */}
       <script
         dangerouslySetInnerHTML={html(
-          `try{var d=document.documentElement;if(localStorage.getItem("pc-pausa")==="1")d.setAttribute("data-pc-pausa","");var vis=false;try{vis=sessionStorage.getItem("pc-abertura")==="1"}catch(e){}if(vis||d.hasAttribute("data-pc-pausa")||location.hash){d.setAttribute("data-pc-visto","")}else{d.setAttribute("data-pc-abertura","");setTimeout(function(){d.removeAttribute("data-pc-abertura")},5500)}var n=navigator,c=n.connection||{};if(c.saveData||(matchMedia("(pointer:coarse)").matches&&((n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=3)))d.setAttribute("data-leve","")}catch(e){}`,
+          `try{var d=document.documentElement;if(localStorage.getItem("pc-pausa")==="1")d.setAttribute("data-pc-pausa","");var vis=false;try{vis=sessionStorage.getItem("pc-abertura")==="1"}catch(e){}if(vis||d.hasAttribute("data-pc-pausa")||location.hash){d.setAttribute("data-pc-visto","")}else{d.setAttribute("data-pc-abertura","");setTimeout(function(){d.removeAttribute("data-pc-abertura")},5500)}var n=navigator,c=n.connection||{};if(c.saveData||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2)d.setAttribute("data-leve","fraco")}catch(e){}`,
         )}
       />
 
