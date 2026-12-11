@@ -24,6 +24,7 @@ export const seo = {
   privacyUpdatedAt: "2026-11-03",
   /** Data da última mudança dos Termos de Uso. */
   termsUpdatedAt: "2026-11-03",
+  parceriaUpdatedAt: "2026-12-11",
 } as const;
 
 export const contact = {

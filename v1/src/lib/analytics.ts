@@ -24,6 +24,7 @@ export const ctaLocations = [
   "consultoria",
   "agendar",
   "rodape",
+  "parceria",
 ] as const;
 
 export type CtaLocation = (typeof ctaLocations)[number];

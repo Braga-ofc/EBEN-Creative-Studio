@@ -1,21 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ConsultationButton } from "@/components/ui/ConsultationButton";
 import { cn } from "@/lib/cn";
 
 /** Seções onde o botão já está à vista: a barra se esconde para não repetir a ação. */
-const SECTIONS_WITH_CTA = ["topo", "consultoria", "agendar"];
+const DEFAULT_SECTIONS_WITH_CTA = ["topo", "consultoria", "agendar"];
 
 /**
  * Barra fixa do celular com o botão principal. Aparece depois que a hero sai
  * da tela e some quando outra seção com o mesmo botão está visível.
  */
-export function MobileCtaBar() {
+type MobileCtaBarProps = {
+  /** Ids das seções que já mostram o botão; por padrão, as da home. */
+  sections?: string[];
+  /** Botão da barra; por padrão, o da consultoria. */
+  action?: ReactNode;
+};
+
+export function MobileCtaBar({ sections = DEFAULT_SECTIONS_WITH_CTA, action }: MobileCtaBarProps = {}) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const targets = SECTIONS_WITH_CTA.map((id) => document.getElementById(id)).filter(
+    const targets = sections.map((id) => document.getElementById(id)).filter(
       (element): element is HTMLElement => element !== null,
     );
     if (targets.length === 0) return;
@@ -34,7 +41,7 @@ export function MobileCtaBar() {
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   // O aviso de cookies sobe para cima da barra enquanto ela está à vista (globals.css, "Aviso de cookies").
   useEffect(() => {
@@ -51,7 +58,7 @@ export function MobileCtaBar() {
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0",
       )}
     >
-      <ConsultationButton location="barra-celular" className="w-full" />
+      {action ?? <ConsultationButton location="barra-celular" className="w-full" />}
     </div>
   );
 }

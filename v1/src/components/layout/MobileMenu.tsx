@@ -1,12 +1,19 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ConsultationButton } from "@/components/ui/ConsultationButton";
 import { navigation } from "@/content/site";
 import { pauseSmoothScroll, resumeSmoothScroll } from "@/lib/smooth-scroll";
 
-export function MobileMenu() {
+type MobileMenuProps = {
+  /** Prefixo dos links de âncora, para a mesma lista funcionar fora da home (ex.: "/"). */
+  base?: string;
+  /** Botão do rodapé do menu; por padrão, o da consultoria. */
+  action?: ReactNode;
+};
+
+export function MobileMenu({ base = "", action }: MobileMenuProps = {}) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -76,7 +83,7 @@ export function MobileMenu() {
               <li key={item.href} className="border-b border-ivory/15">
                 <a
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={item.href}
+                  href={`${base}${item.href}`}
                   onClick={() => close(false)}
                   className="block py-5 type-h2 text-ivory transition-colors hover:text-gold"
                 >
@@ -85,7 +92,7 @@ export function MobileMenu() {
               </li>
             ))}
           </ul>
-          <ConsultationButton location="menu-celular" className="w-full" />
+          {action ?? <ConsultationButton location="menu-celular" className="w-full" />}
         </nav>
       </div>
     </div>

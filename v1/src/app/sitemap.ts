@@ -4,7 +4,7 @@ import { absoluteUrl, siteUrl } from "@/lib/env";
 
 export const dynamic = "force-static";
 
-/** A página inicial e a Política de Privacidade são as páginas públicas e indexáveis. */
+/** A página inicial, a /parceria, a Política de Privacidade e os Termos são as páginas públicas e indexáveis. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: seo.privacyUpdatedAt,
       changeFrequency: "yearly",
       priority: 0.2,
+    },
+    {
+      url: absoluteUrl("/parceria"),
+      lastModified: seo.parceriaUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: absoluteUrl("/termos"),
