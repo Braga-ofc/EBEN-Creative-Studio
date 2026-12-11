@@ -3,7 +3,8 @@
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ConsultationButton } from "@/components/ui/ConsultationButton";
-import { navigation } from "@/content/site";
+import Link from "next/link";
+import { navigation, partnerLink } from "@/content/site";
 import { pauseSmoothScroll, resumeSmoothScroll } from "@/lib/smooth-scroll";
 
 type MobileMenuProps = {
@@ -91,6 +92,16 @@ export function MobileMenu({ base = "", action }: MobileMenuProps = {}) {
                 </a>
               </li>
             ))}
+            <li className="border-b border-ivory/15">
+              <Link
+                href={partnerLink.href}
+                onClick={() => close(false)}
+                aria-current={base ? "page" : undefined}
+                className="block py-5 type-h2 text-ivory transition-colors hover:text-gold"
+              >
+                {partnerLink.label}
+              </Link>
+            </li>
           </ul>
           {action ?? <ConsultationButton location="menu-celular" className="w-full" />}
         </nav>

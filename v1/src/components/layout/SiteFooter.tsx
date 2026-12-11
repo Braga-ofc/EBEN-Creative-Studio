@@ -9,6 +9,7 @@ import {
   footerLabels,
   agencyInstagram,
   navigation,
+  partnerLink,
   portfolioInstagram,
 } from "@/content/site";
 import { trackLink } from "@/lib/analytics";
@@ -68,6 +69,11 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link href={partnerLink.href} className="type-small text-ash transition-colors hover:text-ivory">
+                {partnerLink.label}
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

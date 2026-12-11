@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { Lockup } from "@/components/brand/Lockup";
 import { ConsultationButton } from "@/components/ui/ConsultationButton";
-import { brand, navigation } from "@/content/site";
+import { brand, navigation, partnerLink } from "@/content/site";
 import { MobileMenu } from "./MobileMenu";
 
 export function SiteHeader() {
@@ -16,7 +17,7 @@ export function SiteHeader() {
         </a>
 
         <nav aria-label="Seções da página" className="hidden lg:block">
-          {/* Cinco âncoras: o espaço entre elas só abre a partir de 1280px, para caberem numa linha em 1024px. */}
+          {/* Cinco âncoras e a página da parceria: o espaço entre elas só abre a partir de 1280px, para caberem numa linha em 1024px. */}
           <ul className="flex items-center gap-6 xl:gap-9">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -28,6 +29,14 @@ export function SiteHeader() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                href={partnerLink.href}
+                className="type-small font-medium whitespace-nowrap text-mist decoration-gold transition-colors hover:text-ivory hover:underline"
+              >
+                {partnerLink.label}
+              </Link>
+            </li>
           </ul>
         </nav>
 

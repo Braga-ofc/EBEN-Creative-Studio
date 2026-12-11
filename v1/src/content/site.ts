@@ -164,6 +164,9 @@ export const aboutPortrait = {
   height: 1600,
 } as const;
 
+/** Página à parte (não é âncora da home): entra no fim do menu, do menu do celular e do rodapé. */
+export const partnerLink = { href: "/parceria", label: "Parceria" } as const;
+
 export const navigation = [
   { href: "#portfolio", label: "Portfólio" },
   { href: "#servicos", label: "Serviços" },
