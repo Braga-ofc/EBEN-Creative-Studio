@@ -5,7 +5,6 @@ import { iniciarCena } from "@/lib/parceria/cena";
 import { iniciarEfeitos } from "@/lib/parceria/efeitos";
 import { iniciarMarcaTexto } from "@/lib/parceria/marca-texto";
 import { iniciarMetades } from "@/lib/parceria/metades";
-import { iniciarOrcamento } from "@/lib/parceria/orcamento";
 import { iniciarPalcos } from "@/lib/parceria/palco";
 import { iniciarAbertura, iniciarPausa } from "@/lib/parceria/pausa";
 import { iniciarSelos } from "@/lib/parceria/selos";
@@ -24,7 +23,6 @@ export function ParceriaScripts() {
     iniciarSelos();
     iniciarPalcos();
     iniciarMarcaTexto();
-    iniciarOrcamento();
   }, []);
   return null;
 }

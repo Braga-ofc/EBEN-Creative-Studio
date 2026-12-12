@@ -4404,3 +4404,8 @@ html:has(.viewer[open]) {
     animation: none;
   }
 }
+
+/* Orçamento de desempenho (padrão BRAGA; lib/orcamento.ts): seção fora da tela fica com todas as animações em pausa;
+   no modo leve (economia de dados, pouca memória ou poucos núcleos) os laços só decorativos acabam. */
+[data-fora] *, [data-fora] *::before, [data-fora] *::after { animation-play-state: paused !important; }
+html[data-leve] :is(.lost__digit--left, .lost__digit--right, .lost__monogram, .lost__scan, .lost__halo, .lost__ripple, .lost__finder, .lost__watermark, .lost__cta, .about__spin, .about__spark, .lead-frame__glow::before, .invite__edge-spin, .invite__glow::before, .credit::after, .credit__beam, .credit__scan, .cta::after, .cta__glow > span, .story-ring__glow, .story-ring__comet) { animation-iteration-count: 1 !important; }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Tracking } from "@/components/analytics/Tracking";
+import { Orcamento } from "@/components/layout/Orcamento";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { brand, seo } from "@/content/site";
 import { absoluteUrl, hasTracking, siteUrl, trackingIds } from "@/lib/env";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <SmoothScroll />
+        <Orcamento />
         {/* Aviso de cookies e ferramentas de análise, só com algum ID configurado (lib/env.ts). */}
         {hasTracking ? <Tracking siteUrl={siteUrl} ids={trackingIds} /> : null}
       </body>

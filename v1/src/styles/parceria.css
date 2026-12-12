@@ -788,13 +788,10 @@ html[data-pc-visto] .pc-abertura { display: none; }
 @keyframes pc-ab-some { to { visibility: hidden; opacity: 0; } }
 
 /* Orçamento de desempenho (padrão BRAGA; lib/parceria/orcamento.ts marca o <html> e as seções):
-   - seção fora da tela (data-fora): todas as animações dela ficam em pausa;
+   - seção fora da tela (data-fora): regra geral em globals.css;
    - durante a rolagem (data-rolando): as camadas grandes que andam sem parar (manchas, ondas, faixa) param;
    - modo leve (data-leve, por economia de dados, pouca memória ou quadros lentos): os laços acabam depois de uma volta,
      as manchas e o brilho do mouse somem; "fraco" ainda tira o vidro (acima). */
-.pc-secao[data-fora] *, .pc-secao[data-fora] *::before, .pc-secao[data-fora] *::after,
-.pc-passo[data-fora] *, .pc-passo[data-fora] *::before, .pc-passo[data-fora] *::after,
-.pc-faixa[data-fora] * { animation-play-state: paused !important; }
 html[data-rolando] .pc-liq i, html[data-rolando] .pc-onda svg, html[data-rolando] .pc-faixa__trilho { animation-play-state: paused; }
 html[data-leve] .pc *, html[data-leve] .pc *::before, html[data-leve] .pc *::after { animation-iteration-count: 1 !important; }
 html[data-leve] .pc-liq, html[data-leve] .pc-luz { display: none; }
